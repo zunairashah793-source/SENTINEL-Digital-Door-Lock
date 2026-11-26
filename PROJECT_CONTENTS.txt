@@ -1,0 +1,17 @@
+SENTINEL GITHUB REPOSITORY STARTER
+
+Included:
+- README.md: project overview, specifications, equations, limitations and Pages instructions
+- docs/index.html: responsive interactive SENTINEL Studio behavioural model
+- docs/assets/styles.css: visual styling and responsive layout
+- docs/assets/app.js: FSM calculation, controls, state outputs and event trace
+- circuit/README.md: instructions to add the actual tested Logisim .circ file
+- screenshots/README.md: genuine evidence checklist
+- report/README.md: add final report PDF
+- presentation/README.md: add final presentation PDF
+- GITHUB_PAGES_SETUP.md: publication steps
+
+Important:
+The browser app is a behavioural model only. It does not read or execute the Logisim .circ file. Add your own original, tested circuit and project documents before publishing.
+- Publish-SENTINEL.ps1: Windows PowerShell automation for file selection, GitHub authentication, repository creation/push, and Pages setup
+- POWERSHELL_AUTOMATION.md: run instructions and safety notes

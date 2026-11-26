@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <meta name="description" content="SENTINEL — a five-state Moore FSM digital door-lock design and interactive behavioural visualization.">
+  <title>SENTINEL — Sequential Access Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="SENTINEL home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>SENTINEL<small>ACCESS CONTROL / DLD</small></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span><span>BEHAVIOURAL MODEL</span><span class="meta-divider"></span><span>FSM · 5 STATES</span></div>
+    <button class="icon-button" id="themeButton" type="button" aria-label="Switch theme" title="Switch theme">◐</button>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+      <button class="nav-item" data-view="console"><span class="nav-icon">⌘</span>Live console</button>
+      <button class="nav-item" data-view="fsm"><span class="nav-icon">◎</span>State machine</button>
+      <button class="nav-item" data-view="logic"><span class="nav-icon">∑</span>Logic & equations</button>
+      <button class="nav-item" data-view="trace"><span class="nav-icon">⌁</span>Trace history</button>
+      <div class="sidebar-bottom">
+        <div class="mini-status"><span class="live-dot"></span><div><b>Model ready</b><small>Manual clock · rising edge</small></div></div>
+        <div class="side-foot">DESIGN STUDY / 01.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="view active" id="view-overview">
+        <div class="hero-row">
+          <div><div class="eyebrow">SEQUENTIAL DIGITAL SYSTEMS <span>—</span> CATEGORY B</div><h1>Access, <em>by design.</em></h1><p class="hero-copy">A five-state Moore finite-state machine that verifies a credential, remembers failed attempts and controls access through synchronous state transitions.</p></div>
+          <div class="hero-orbit" aria-hidden="true"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-core"><div class="shield-icon">S</div><span>SECURE<br>SEQUENCE</span></div><i class="orbit-node node-one"></i><i class="orbit-node node-two"></i><i class="orbit-node node-three"></i></div>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-kicker">STATE SPACE</span><b>05</b><small>defined states</small></article>
+          <article class="metric-card"><span class="metric-kicker">STATE REGISTER</span><b>03</b><small>D flip-flops · binary encoded</small></article>
+          <article class="metric-card"><span class="metric-kicker">CREDENTIAL</span><b>4-bit</b><small>fixed demonstration code</small></article>
+          <article class="metric-card"><span class="metric-kicker">LOCKOUT POLICY</span><b>03</b><small>consecutive incorrect attempts</small></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">SYSTEM SNAPSHOT</div><h2>Current operating state</h2></div><button class="text-button" data-go="console">Open live console ↗</button></div>
+        <div class="overview-grid">
+          <article class="panel current-panel"><div class="panel-top"><span class="panel-label">STATE REGISTER / Q2 Q1 Q0</span><span class="tiny-live"><i></i> LIVE MODEL</span></div><div class="state-readout"><div class="state-code" id="overviewCode">000</div><div><div class="state-name" id="overviewName">READY</div><div class="muted" id="overviewDetail">Waiting for a submit request.</div></div></div><div class="bit-row" id="overviewBits"><span>Q2 <b>0</b></span><span>Q1 <b>0</b></span><span>Q0 <b>0</b></span></div><div class="panel-bottom"><span>Clock edge</span><b>RISING</b></div></article>
+          <article class="panel outputs-panel"><div class="panel-top"><span class="panel-label">MOORE OUTPUTS</span><span class="muted">State-dependent</span></div><div class="output-list"><div class="output-row"><span class="output-lamp" id="lampUnlock"></span><span>UNLOCK</span><b id="outUnlock">LOW</b></div><div class="output-row"><span class="output-lamp" id="lampWarning"></span><span>WARNING</span><b id="outWarning">LOW</b></div><div class="output-row"><span class="output-lamp" id="lampLockout"></span><span>LOCKOUT</span><b id="outLockout">LOW</b></div></div><div class="panel-note">Outputs are decoded from the <strong>current state</strong>, not directly from password inputs.</div></article>
+        </div>
+        <div class="bottom-note"><span class="note-icon">i</span><p><strong>Implementation boundary.</strong> This web interface is a behavioural model of the documented FSM. The gate-level circuit is a separate Logisim Evolution <code>.circ</code> artifact; the two are not electrically connected.</p></div>
+      </section>
+
+      <section class="view" id="view-console">
+        <div class="page-heading"><div><div class="eyebrow">INTERACTIVE TEST BENCH</div><h1>Live <em>console.</em></h1><p>Set the inputs, inspect the combinational next state, then apply one rising clock edge.</p></div><span class="page-index">01 / CONTROL</span></div>
+        <div class="console-grid">
+          <article class="panel control-panel"><div class="panel-top"><span class="panel-label">01 / INPUT CONTROLS</span><span class="muted">Clock held LOW while editing</span></div>
+            <label class="field-label" for="passwordInput">PASSWORD INPUT <span>P3 P2 P1 P0</span></label>
+            <div class="password-control"><input id="passwordInput" type="text" value="1011" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="passwordHelp"><div class="match-chip" id="matchChip">MATCH · 1</div></div>
+            <div class="help-text" id="passwordHelp">Enter exactly four binary digits. Correct demonstration code: 1011.</div>
+            <div class="signal-controls"><label class="toggle-row"><span><b>SUBMIT</b><small>One-cycle verification request</small></span><input id="submitInput" type="checkbox"><i></i></label><label class="toggle-row"><span><b>ADMIN_RESET (A)</b><small>Recover from LOCKOUT at next edge</small></span><input id="adminInput" type="checkbox"><i></i></label><label class="toggle-row"><span><b>RELOCK (R)</b><small>Return from ACCESS GRANTED</small></span><input id="relockInput" type="checkbox"><i></i></label></div>
+            <div class="control-actions"><button class="button button-primary" id="clockButton">Apply rising edge <span>↗</span></button><button class="button button-quiet" id="porButton">POR reset</button></div>
+            <div class="caution-note">POR is asynchronous and clears the register immediately. ADMIN_RESET and RELOCK are synchronous and are sampled at the rising edge.</div>
+          </article>
+          <div class="console-right"><article class="panel next-panel"><div class="panel-top"><span class="panel-label">02 / COMBINATIONAL RESULT</span><span class="muted">Before clock edge</span></div><div class="next-state"><div><span class="micro-label">NEXT STATE / D2 D1 D0</span><div class="large-bits" id="nextCode">000</div></div><div class="next-arrow">→</div><div><span class="micro-label">DECODED TARGET</span><b id="nextName">READY</b><small id="nextReason">No state change requested.</small></div></div><div class="formula-strip"><span>D2</span><b id="d2Value">0</b><span>D1</span><b id="d1Value">0</b><span>D0</span><b id="d0Value">0</b></div></article>
+            <article class="panel register-panel"><div class="panel-top"><span class="panel-label">03 / STATE REGISTER</span><span class="clock-indicator"><i id="clockLamp"></i> CLK <b id="clockText">LOW</b></span></div><div class="register-visual"><div class="register-cell"><small>Q2</small><b id="q2Value">0</b></div><div class="register-cell"><small>Q1</small><b id="q1Value">0</b></div><div class="register-cell"><small>Q0</small><b id="q0Value">0</b></div><div class="register-caption">Three D flip-flops · positive-edge triggered</div></div><div class="panel-bottom"><span>Active decoder</span><b id="activeDecoder">S0</b></div></article>
+          </div>
+        </div>
+        <div class="section-heading compact"><div><div class="eyebrow">OUTPUT DECODE</div><h2>Moore indicators</h2></div><span class="muted">Derived from present state Q</span></div>
+        <div class="output-cards"><div class="output-card unlock-card" id="consoleUnlock"><span class="output-lamp"></span><div><small>OUTPUT 01</small><b>UNLOCK</b></div><strong>0</strong></div><div class="output-card warning-card" id="consoleWarning"><span class="output-lamp"></span><div><small>OUTPUT 02</small><b>WARNING</b></div><strong>0</strong></div><div class="output-card lock-card" id="consoleLockout"><span class="output-lamp"></span><div><small>OUTPUT 03</small><b>LOCKOUT</b></div><strong>0</strong></div></div>
+      </section>
+
+      <section class="view" id="view-fsm">
+        <div class="page-heading"><div><div class="eyebrow">FINITE-STATE ARCHITECTURE</div><h1>Five states. <em>One sequence.</em></h1><p>The transitions below describe the controller's synchronous behaviour.</p></div><span class="page-index">02 / FSM MAP</span></div>
+        <article class="panel fsm-panel"><div class="panel-top"><span class="panel-label">MOORE STATE DIAGRAM</span><span class="muted">Select a node to inspect its behaviour</span></div>
+          <div class="fsm-canvas"><svg viewBox="0 0 900 480" role="img" aria-label="Five state Moore FSM diagram">
+            <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#648398" stroke-width="1.2"/></marker><marker id="arrowAccent" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#58d7e8" stroke-width="1.4"/></marker></defs>
+            <path class="edge" d="M180 150 H275" marker-end="url(#arrow)"/><text class="edge-label" x="226" y="135">V=1, M=0</text>
+            <path class="edge" d="M380 150 H475" marker-end="url(#arrow)"/><text class="edge-label" x="428" y="135">V=1, M=0</text>
+            <path class="edge edge-danger" d="M580 150 H675" marker-end="url(#arrow)"/><text class="edge-label" x="627" y="135">V=1, M=0</text>
+            <path class="edge edge-success" d="M128 205 V315 H405" marker-end="url(#arrowAccent)"/><text class="edge-label" x="235" y="302">V=1, M=1</text>
+            <path class="edge edge-success" d="M327 205 V265 H405" marker-end="url(#arrowAccent)"/><text class="edge-label" x="346" y="253">M=1</text>
+            <path class="edge edge-success" d="M527 205 V265 H465" marker-end="url(#arrowAccent)"/><text class="edge-label" x="516" y="253">M=1</text>
+            <path class="edge edge-control" d="M730 205 V385 H160 V205" marker-end="url(#arrow)"/><text class="edge-label" x="445" y="373">A=1 · ADMIN RESET</text>
+            <path class="edge edge-control" d="M430 350 V430 H760 V205" marker-end="url(#arrow)"/><text class="edge-label" x="600" y="418">R=1 · RELOCK</text>
+            <path class="edge edge-loop" d="M105 95 C55 25 200 25 153 95" marker-end="url(#arrow)"/><text class="edge-label" x="129" y="30">V=0 · HOLD</text>
+            <path class="edge edge-loop" d="M305 95 C255 25 400 25 353 95" marker-end="url(#arrow)"/><text class="edge-label" x="330" y="30">V=0 · HOLD</text>
+            <path class="edge edge-loop" d="M505 95 C455 25 600 25 553 95" marker-end="url(#arrow)"/><text class="edge-label" x="530" y="30">V=0 · HOLD</text>
+            <path class="edge edge-loop" d="M705 95 C655 25 800 25 753 95" marker-end="url(#arrow)"/><text class="edge-label" x="730" y="30">A=0 · HOLD</text>
+            <g class="state-node active" data-state-node="0" tabindex="0" role="button" aria-label="S0 READY"><rect x="75" y="105" width="105" height="100" rx="13"/><text class="node-code" x="127" y="145">S0</text><text class="node-name" x="127" y="170">READY</text><text class="node-bits" x="127" y="190">000</text></g>
+            <g class="state-node" data-state-node="1" tabindex="0" role="button" aria-label="S1 FIRST FAILURE"><rect x="275" y="105" width="105" height="100" rx="13"/><text class="node-code" x="327" y="145">S1</text><text class="node-name" x="327" y="170">1ST FAIL</text><text class="node-bits" x="327" y="190">001</text></g>
+            <g class="state-node" data-state-node="2" tabindex="0" role="button" aria-label="S2 SECOND FAILURE"><rect x="475" y="105" width="105" height="100" rx="13"/><text class="node-code" x="527" y="145">S2</text><text class="node-name" x="527" y="170">2ND FAIL</text><text class="node-bits" x="527" y="190">010</text></g>
+            <g class="state-node danger-node" data-state-node="3" tabindex="0" role="button" aria-label="S3 LOCKOUT"><rect x="675" y="105" width="105" height="100" rx="13"/><text class="node-code" x="727" y="145">S3</text><text class="node-name" x="727" y="170">LOCKOUT</text><text class="node-bits" x="727" y="190">011</text></g>
+            <g class="state-node success-node" data-state-node="4" tabindex="0" role="button" aria-label="S4 ACCESS GRANTED"><rect x="375" y="300" width="105" height="100" rx="13"/><text class="node-code" x="427" y="340">S4</text><text class="node-name" x="427" y="365">ACCESS</text><text class="node-bits" x="427" y="385">100</text></g>
+          </svg></div>
+          <div class="fsm-legend"><span><i class="legend-dot ready"></i>Ready</span><span><i class="legend-dot warning"></i>Failure states</span><span><i class="legend-dot danger"></i>Lockout</span><span><i class="legend-dot success"></i>Access granted</span></div>
+        </article>
+        <div class="state-detail panel"><div><span class="micro-label">SELECTED STATE</span><h2 id="detailState">S0 — READY</h2><p id="detailDescription">Initial operating state. The controller waits for a submit request.</p></div><div class="detail-right"><span class="micro-label">MOORE OUTPUTS</span><div class="detail-outputs" id="detailOutputs"><span>UNLOCK 0</span><span>WARNING 0</span><span>LOCKOUT 0</span></div></div></div>
+      </section>
+
+      <section class="view" id="view-logic">
+        <div class="page-heading"><div><div class="eyebrow">BOOLEAN MODEL / COMBINATIONAL LOGIC</div><h1>Logic, <em>made visible.</em></h1><p>Signal definitions, state decoding and next-state expressions.</p></div><span class="page-index">03 / EQUATIONS</span></div>
+        <div class="logic-grid">
+          <article class="panel"><div class="panel-top"><span class="panel-label">PASSWORD COMPARATOR</span><span class="muted">4-bit equality check</span></div><div class="equation-main">M = P3 · P2′ · P1 · P0</div><div class="logic-explain">The fixed credential is <code>1011</code>. P2 is inverted because the second bit of the accepted pattern is zero.</div></article>
+          <article class="panel"><div class="panel-top"><span class="panel-label">STATE DECODER</span><span class="muted">Q2 Q1 Q0 → S0…S4</span></div><div class="equation-list"><code>S0 = Q2′Q1′Q0′</code><code>S1 = Q2′Q1′Q0</code><code>S2 = Q2′Q1Q0′</code><code>S3 = Q2′Q1Q0</code><code>S4 = Q2Q1′Q0′</code></div></article>
+          <article class="panel equation-card wide"><div class="panel-top"><span class="panel-label">NEXT-STATE FUNCTIONS</span><span class="muted">Prime = NOT · + = OR · adjacency = AND</span></div><div class="equation-block"><label>D2</label><code>(S0 + S1 + S2) · V · M + S4 · R′</code><p>Enter ACCESS GRANTED from S0/S1/S2 when a correct password is submitted, or hold S4 when RELOCK is inactive.</p></div><div class="equation-block"><label>D1</label><code>S1 · V · M′ + S2 · (V′ + M′) + S3 · A′</code><p>Represents the middle bit of the next state for failure progression, holding S2, and lockout persistence.</p></div><div class="equation-block"><label>D0</label><code>(S0 + S2) · V · M′ + S1 · V′ + S3 · A′</code><p>Represents the least-significant next-state bit for first/third failure and the specified hold conditions.</p></div></article>
+          <article class="panel"><div class="panel-top"><span class="panel-label">MOORE OUTPUTS</span></div><div class="equation-list output-equations"><code>UNLOCK = S4</code><code>WARNING = S1 + S2</code><code>LOCKOUT = S3</code></div></article>
+          <article class="panel"><div class="panel-top"><span class="panel-label">RESET SEMANTICS</span></div><div class="reset-compare"><div><b>POR</b><span>Asynchronous clear to 000</span></div><div><b>A</b><span>Synchronous S3 → S0</span></div><div><b>R</b><span>Synchronous S4 → S0</span></div></div></article>
+        </div>
+        <div class="bottom-note"><span class="note-icon">!</span><p>Unused codes 101, 110 and 111 activate no decoded state signal. All next-state expressions therefore evaluate to 000, so the register returns to READY at the next rising edge.</p></div>
+      </section>
+
+      <section class="view" id="view-trace">
+        <div class="page-heading"><div><div class="eyebrow">EVENT JOURNAL / CLOCKED TRANSITIONS</div><h1>Trace the <em>sequence.</em></h1><p>Every reset and accepted rising edge is recorded in this browser session.</p></div><span class="page-index">04 / TRACE</span></div>
+        <article class="panel trace-panel"><div class="panel-top"><span class="panel-label">EVENT HISTORY</span><button class="text-button" id="clearTrace">Clear history</button></div><div class="trace-table-wrap"><table><thead><tr><th>#</th><th>EVENT</th><th>INPUTS</th><th>Q BEFORE</th><th>D / Q AFTER</th><th>RESULT</th></tr></thead><tbody id="traceBody"><tr class="empty-row"><td colspan="6">No events recorded. Open Live Console to begin a test.</td></tr></tbody></table></div></article>
+        <article class="panel waveform-panel"><div class="panel-top"><span class="panel-label">RECENT STATE TRACE</span><span class="muted">One column per event</span></div><div id="waveform" class="waveform"><div class="wave-empty">Clocked events will appear here as a compact state trace.</div></div></article>
+      </section>
+
+      <footer class="footer"><span> S E N T I N E L <i> / </i> DIGITAL LOGIC DESIGN</span><span>Five-state Moore FSM <i>·</i> Educational model</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

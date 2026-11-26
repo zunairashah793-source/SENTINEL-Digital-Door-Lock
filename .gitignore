@@ -1,0 +1,22 @@
+﻿# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Temporary exports
+*.tmp
+*.bak
+~$*.docx
+~$*.pptx
+
+# Secrets and local environment settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
